@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>The End ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    overflow:hidden;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4,#c471ed,#fbc2eb);
+
+    background-size:300% 300%;
+
+    animation:bgMove 8s ease infinite;
+
+}
+
+
+@keyframes bgMove{
+
+    0%{
+
+        background-position:0% 50%;
+
+    }
+
+    50%{
+
+        background-position:100% 50%;
+
+    }
+
+    100%{
+
+        background-position:0% 50%;
+
+    }
+
+}
+.ending{
+
+    text-align:center;
+
+    color:white;
+
+    width:90%;
+
+    max-width:650px;
+
+    padding:40px 30px;
+
+    background:rgba(255,255,255,0.15);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:30px;
+
+    border:1px solid rgba(255,255,255,0.3);
+
+    box-shadow:
+    0 0 30px rgba(255,255,255,0.3),
+    0 0 60px rgba(255,105,180,0.4);
+
+}
+
+.ending h1,
+.ending h2,
+.ending h3{
+
+    opacity:0;
+
+    transform:translateY(100px);
+
+   color:#6a006a;
+
+text-shadow:
+0 0 10px #fff0f8,
+0 0 25px #ff8ac6,
+0 0 45px #d36cff,
+0 0 70px #9b59ff;
+
+}
+
+
+.thank{
+
+    font-size:55px;
+
+    animation:
+    upShow 2s ease forwards,
+    glowPulse 2s infinite alternate;
+
+}
+
+
+.friend{
+
+    margin-top:25px;
+
+    font-size:35px;
+
+    animation:upShow 2s ease forwards;
+
+    animation-delay:3s;
+
+}
+
+
+.end{
+
+    margin-top:30px;
+
+    font-size:28px;
+
+    line-height:1.5;
+
+    padding:0 10px;
+
+    animation:
+    upShow 2s ease forwards,
+    glowPulse 2s infinite alternate;
+    animation-delay:6s;
+
+}
+
+
+
+@keyframes upShow{
+    
+
+    0%{
+
+        opacity:0;
+
+        transform:translateY(100px);
+
+    }
+
+
+    100%{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+    
+
+}
+@keyframes glowPulse{
+
+    from{
+
+        text-shadow:
+        0 0 10px #fff,
+        0 0 30px #ff69b4;
+
+    }
+
+    to{
+
+        text-shadow:
+        0 0 20px #fff,
+        0 0 50px #ff1493,
+        0 0 80px #c471ed;
+
+    }
+
+}
+.sparkle{
+
+    position:absolute;
+
+    width:5px;
+
+    height:5px;
+
+    background:white;
+
+    border-radius:50%;
+
+    box-shadow:
+    0 0 10px white,
+    0 0 25px #ff69b4;
+
+    animation:sparkleMove 3s infinite ease-in-out;
+
+    opacity:.7;
+
+}
+
+
+@keyframes sparkleMove{
+
+    0%{
+
+        transform:scale(1);
+
+        opacity:.3;
+
+    }
+
+
+    50%{
+
+        transform:scale(2);
+
+        opacity:1;
+
+    }
+
+
+    100%{
+
+        transform:scale(1);
+
+        opacity:.3;
+
+    }
+
+}
+
+
+
+@media(max-width:600px){
+
+    .ending{
+
+        width:90%;
+
+        padding:20px;
+
+    }
+
+
+    .thank{
+
+        font-size:38px;
+
+    }
+
+
+    .friend{
+
+        font-size:25px;
+
+        line-height:1.5;
+
+        word-wrap:break-word;
+
+    }
+
+
+.end{
+
+    font-size:22px;
+
+    line-height:1.5;
+
+    padding:0 10px;
+
+}
+
+}
+
+.final-photo{
+
+position:relative;
+
+width:100%;
+
+display:inline-block;
+
+overflow:hidden;
+
+    display:none;
+
+    text-align:center;
+
+    animation:photoZoom 2s ease forwards;
+
+}
+.final-photo::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:320px;
+
+    height:320px;
+
+    background:radial-gradient(circle,
+    rgba(255,105,180,.35),
+    transparent 70%);
+
+    filter:blur(20px);
+
+    z-index:-1;
+
+    animation:glowRotate 6s linear infinite;
+
+}
+
+.final-photo img{
+
+    width:270px;
+
+    max-width:80%;
+
+    padding:10px;
+
+    background:white;
+
+    border-radius:25px;
+
+    border:3px solid rgba(255,255,255,.8);
+
+   box-shadow:
+0 0 20px rgba(255,255,255,.9),
+0 0 40px rgba(255,255,255,.7),
+0 0 60px rgba(255,105,180,.9),
+0 0 90px rgba(195,113,237,.8),
+0 15px 40px rgba(0,0,0,.35);
+
+  animation:
+photoZoom 1.5s ease,
+photoFloat 3s ease-in-out infinite 1.5s;
+
+}
+
+.final-photo h2{
+
+    margin-top:20px;
+
+    font-size:32px;
+
+    color:#6a006a;
+
+    text-shadow:
+    0 0 10px #fff,
+    0 0 30px #ff69b4;
+
+}
+
+@keyframes photoZoom{
+
+    0%{
+
+        opacity:0;
+
+        transform:scale(.5);
+
+    }
+
+    100%{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+@keyframes photoFloat{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-10px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+@keyframes glowRotate{
+
+    0%{
+
+        transform:rotate(0deg) scale(1);
+
+    }
+
+    50%{
+
+        transform:rotate(180deg) scale(1.1);
+
+    }
+
+    100%{
+
+        transform:rotate(360deg) scale(1);
+
+    }
+
+}
+
+
+@media(max-width:600px){
+
+    .final-photo img{
+
+        width:75%;
+
+        max-width:220px;
+
+    }
+
+    .final-photo h2{
+
+        font-size:24px;
+
+        line-height:1.4;
+
+        padding:0 10px;
+
+    }
+
+}
+
+
+</style>
+
+</head>
+
+<body>
+    <div class="heart">❤️</div>
+<div class="heart" style="left:25%;animation-delay:2s;">💖</div>
+
+<div class="heart" style="left:70%;animation-delay:4s;">💕</div>
+
+
+<div class="sparkle" style="top:20%;left:20%;"></div>
+
+<div class="sparkle" style="top:70%;left:80%;animation-delay:1s;"></div>
+
+<div class="sparkle" style="top:40%;left:50%;animation-delay:2s;"></div>
+
+
+<div class="ending">
+
+    <h1 class="thank">Thank You ❤️</h1>
+
+   <h2 class="friend">Happy Friendship Day Bm Bm Gilahri 😁❤️</h2>
+
+   <h3 class="end">
+Some friendships never need a perfect ending...<br>
+because the memories last forever. ❤️
+</h3>
+
+</div>
+<audio id="endMusic" autoplay loop preload="auto">
+    <source src="music/end.mp3" type="audio/mp3">
+</audio>
+<script>
+
+window.addEventListener("load", function () {
+
+    const music = document.getElementById("endMusic");
+
+    music.play().catch(() => {
+
+        console.log("Autoplay blocked");
+
+    });
+    setTimeout(function(){
+
+    document.querySelector(".ending").style.display = "none";
+
+    document.querySelector(".final-photo").style.display = "block";
+
+}, 8500);
+
+setTimeout(function(){
+
+    window.location.href = "page13.html";
+
+}, 12000);
+
+});
+
+
+</script>
+<div class="final-photo">
+
+    <img src="images/ending.jpg" alt="Final Photo">
+
+    <h2>❤️ Bm Bm Gilahri ❤️</h2>
+
+</div>
+</body>
+
+</html>

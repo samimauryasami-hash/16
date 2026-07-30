@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Memories ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb);
+    padding:30px;
+    text-align:center;
+}
+
+
+h1{
+    color:white;
+    font-size:45px;
+    text-shadow:0 0 20px #ff4081;
+}
+
+
+.gallery{
+
+    display:flex;
+   justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:25px;
+    margin-top:40px;
+
+}
+
+
+.card{
+
+    width:250px;
+    padding:12px 12px 22px;
+    background:rgba(255,255,255,0.18);
+backdrop-filter:blur(15px);
+    border-radius:8px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.25);
+    animation:showCard 1s ease;
+    transition:0.4s;
+    cursor:pointer;
+}
+
+
+.card img{
+
+    width:100%;
+    height:250px;
+    object-fit:contain;
+    border-radius:20px;
+
+}
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:contain;
+    border-radius:20px;
+    opacity:0;
+    filter:blur(15px);
+    transform:scale(0.8);
+    animation:photoReveal 1.5s ease forwards;
+}
+
+
+.card p{
+
+    color:#444;
+    margin-top:15px;
+    font-size:17px;
+    font-weight:bold;
+
+}
+
+
+@keyframes showCard{
+
+from{
+    opacity:0;
+    transform:translateY(50px) scale(0.8);
+}
+
+to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+}
+
+}
+.next-btn{
+
+display:block;
+width:fit-content;
+margin:30px auto;
+padding:14px 30px;
+background:rgba(255,255,255,0.25);
+backdrop-filter:blur(15px);
+color:white;
+text-decoration:none;
+border-radius:25px;
+font-size:18px;
+font-weight:bold;
+box-shadow:0 0 20px rgba(255,64,129,0.5);
+transition:0.3s;
+animation: glowBtn 2s infinite;
+letter-spacing:1px;
+
+}
+.next-btn span{
+    display:inline-block;
+    margin-left:8px;
+    animation:arrowMove 1s infinite;
+}
+
+.next-btn:hover{
+
+transform:scale(1.05);
+background:#ff4081;
+
+}
+@media (max-width:600px){
+
+    body{
+        padding:20px 10px;
+    }
+
+    h1{
+        font-size:30px;
+    }
+
+    .gallery{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:20px;
+        margin-top:25px;
+    }
+
+    .card{
+        width:100%;
+        max-width:340px;
+        padding:15px;
+        margin:0;
+    }
+
+    .card img{
+        width:100%;
+        height:250px;
+        object-fit:contain;
+    }
+
+    .card p{
+        font-size:16px;
+    }
+
+    .next-btn{
+        display:block;
+        width:100%;
+        max-width:340px;
+        margin:25px auto 0;
+        padding:14px;
+        text-align:center;
+        font-size:16px;
+    }
+
+}
+@keyframes photoReveal{
+
+0%{
+    opacity:0;
+    filter:blur(15px);
+    transform:scale(0.8);
+}
+
+70%{
+    opacity:1;
+    filter:blur(5px);
+    transform:scale(1.05);
+}
+
+100%{
+    opacity:1;
+    filter:blur(0);
+    transform:scale(1);
+}
+
+}
+.gallery .card:nth-child(1){
+    transform:translateX(-120px);
+    opacity:0;
+    animation:slideLeft 1s forwards;
+    animation-delay:0.2s;
+}
+
+.gallery .card:nth-child(2){
+    transform:translateX(120px);
+    opacity:0;
+    animation:slideRight 1s forwards;
+    animation-delay:0.5s;
+}
+
+.gallery .card:nth-child(3){
+    transform:translateY(-120px);
+    opacity:0;
+    animation:slideTop 1s forwards;
+    animation-delay:0.8s;
+}
+
+.gallery .card:nth-child(4){
+    transform:translateY(120px);
+    opacity:0;
+    animation:slideBottom 1s forwards;
+    animation-delay:1.1s;
+}
+
+.gallery .card:nth-child(5){
+    transform:translateX(-120px);
+    opacity:0;
+    animation:slideLeft 1s forwards;
+    animation-delay:1.4s;
+}
+
+.gallery .card:nth-child(6){
+    transform:translateX(120px);
+    opacity:0;
+    animation:slideRight 1s forwards;
+    animation-delay:1.7s;
+}
+
+.gallery .card:nth-child(7){
+    transform:translateY(-120px);
+    opacity:0;
+    animation:slideTop 1s forwards;
+    animation-delay:2s;
+}
+
+@keyframes slideLeft{
+    to{
+        transform:translateX(0);
+        opacity:1;
+    }
+}
+
+@keyframes slideRight{
+    to{
+        transform:translateX(0);
+        opacity:1;
+    }
+}
+
+@keyframes slideTop{
+    to{
+        transform:translateY(0);
+        opacity:1;
+    }
+}
+
+@keyframes slideBottom{
+    to{
+        transform:translateY(0);
+        opacity:1;
+    }
+}
+.card:hover{
+
+    transform:translateY(-12px) scale(1.06) rotate(0deg);
+
+    box-shadow:
+    0 20px 40px rgba(255,64,129,0.4),
+    0 0 30px rgba(255,255,255,0.6);
+
+}
+.card img{
+    transition:0.5s ease;
+}
+
+.card:hover img{
+    transform:scale(1.08);
+}
+@keyframes glowBtn{
+
+0%{
+    box-shadow:0 0 15px rgba(255,64,129,0.4);
+    transform:scale(1);
+}
+
+50%{
+    box-shadow:
+        0 0 25px #ff4081,
+        0 0 45px #ff80ab;
+    transform:scale(1.05);
+}
+
+100%{
+    box-shadow:0 0 15px rgba(255,64,129,0.4);
+    transform:scale(1);
+}
+
+}
+@keyframes arrowMove{
+
+0%{
+    transform:translateX(0);
+}
+
+50%{
+    transform:translateX(8px);
+}
+
+100%{
+    transform:translateX(0);
+}
+
+}
+</style>
+
+</head>
+
+
+<body>
+    <audio id="bgMusic" autoplay loop>
+    <source src="music/final.mp3" type="audio/mp3">
+</audio>
+
+
+<h1>❤️ Beautiful Moments ❤️</h1>
+
+
+<div class="gallery">
+
+    <div class="card">
+        <img src="images/photo7.jpg">
+        <p>Beautiful Memory 🌸</p>
+    </div>
+
+    <div class="card">
+        <img src="images/photo8.jpg">
+        <p>Special Moment ❤️</p>
+    </div>
+
+    <div class="card">
+        <img src="images/photo9.jpg">
+        <p>Forever Memories ✨</p>
+    </div>
+
+    <div class="card">
+        <img src="images/photo10.jpg">
+        <p>Another Beautiful Memory ❤️</p>
+    </div>
+
+    <div class="card">
+        <img src="images/photo11.jpg">
+        <p>Special Moment 🌸</p>
+    </div>
+
+    <div class="card">
+        <img src="images/photo12.jpg">
+        <p>Forever Memories ✨</p>
+    </div>
+
+    <div class="card">
+        <img src="images/photo13.jpg">
+        <p>Another Beautiful Memory ❤️</p>
+    </div>
+
+</div>
+
+<a href="page5.html" class="next-btn">
+    🎉 Birthday Aane Wala Hai Aap Ka ❤️ <span>➜</span>
+</a>
+
+</body>
+</html>

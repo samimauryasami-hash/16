@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Second Surprise</title>
+    <style>
+body{
+    margin:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fad0c4,#fbc2eb);
+    font-family:Poppins,sans-serif;
+}
+
+.letter{
+    width:90%;
+    max-width:700px;
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(15px);
+    padding:35px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+h1{
+    text-align:center;
+    color:#ff2d55;
+}
+
+#typing{
+    white-space:pre-line;
+    font-size:20px;
+    line-height:1.8;
+    color:#333;
+}
+.hearts{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+.hearts::before{
+    content:"❤️ 🌸 💖 🌺 💕 🌼 🤍";
+    position:absolute;
+    width:100%;
+    font-size:35px;
+    letter-spacing:40px;
+    animation:floatHearts 12s linear infinite;
+}
+
+@keyframes floatHearts{
+    0%{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    100%{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+.gift-box{
+    font-size:80px;
+    text-align:center;
+    cursor:pointer;
+    margin-top:30px;
+    animation:bounce 1.5s infinite;
+}
+
+#giftMessage{
+    display:none;
+    text-align:center;
+    font-size:22px;
+    color:#ff2d55;
+    font-weight:bold;
+    margin-top:20px;
+    animation:fadeIn 1s ease;
+}
+
+@keyframes bounce{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:scale(0.8);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+.gift-container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+    margin-top:30px;
+}
+
+.gift-btn{
+    padding:10px 20px;
+    border:none;
+    border-radius:25px;
+    background:#ff4081;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.gift-btn:hover{
+    background:#ff1744;
+    transform:scale(1.05);
+}
+#fireworks{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    overflow:hidden;
+}
+
+/* Creative Fireworks */
+
+.firework{
+
+    position:fixed;
+
+    width:6px;
+    height:6px;
+
+    background:white;
+
+    border-radius:50%;
+
+    animation:explode 1.5s ease-out forwards;
+
+}
+
+
+@keyframes explode{
+
+0%{
+
+    transform:scale(1);
+
+    opacity:1;
+
+}
+
+
+100%{
+
+    transform:
+    scale(20)
+    translate(
+    calc((var(--x))*1px),
+    calc((var(--y))*1px)
+    );
+
+    opacity:0;
+
+}
+
+}
+
+
+@keyframes fireBoom{
+
+
+0%{
+
+    transform:scale(0);
+
+    opacity:1;
+
+}
+
+
+40%{
+
+    transform:scale(1);
+
+}
+
+
+100%{
+
+    transform:scale(0);
+
+    opacity:0;
+
+    box-shadow:
+
+    0 -120px #ff4081,
+    85px -85px #ffd700,
+    120px 0 #00ffcc,
+    85px 85px #ff69b4,
+    0 120px #ff4081,
+    -85px 85px #ffd700,
+    -120px 0 #00ffcc,
+    -85px -85px #ff69b4;
+
+}
+
+}
+
+
+.fire1{
+
+    top:25%;
+    left:20%;
+
+}
+
+
+.fire2{
+
+    top:35%;
+    left:75%;
+
+    animation-delay:0.7s;
+
+}
+
+
+.fire3{
+
+    top:15%;
+    left:50%;
+
+    animation-delay:1.2s;
+
+}
+.final-btn{
+    display:none;
+    width:fit-content;
+    margin:30px auto;
+    padding:14px 30px;
+    background:#ff2d55;
+    color:white;
+    text-decoration:none;
+    font-size:20px;
+    font-weight:bold;
+    border-radius:35px;
+    text-align:center;
+    box-shadow:0 0 20px rgba(255,45,85,.5);
+    animation:pulse 1.5s infinite;
+    transition:.3s;
+}
+
+.final-btn:hover{
+    transform:scale(1.08);
+    background:#ff1744;
+}
+
+.final-btn.show{
+    display:block;
+}
+
+@keyframes pulse{
+    0%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.05);
+    }
+    100%{
+        transform:scale(1);
+    }
+}
+@media(max-width:600px){
+
+    body{
+        padding:20px 10px;
+    }
+
+    .letter{
+        width:95%;
+        padding:20px;
+    }
+
+    h1{
+        font-size:28px;
+    }
+
+    #typing{
+        font-size:16px;
+        line-height:1.6;
+    }
+
+    .gift-box{
+        font-size:60px;
+    }
+
+    .gift-btn{
+        font-size:14px;
+        padding:10px 20px;
+    }
+
+    .gift-container{
+        flex-direction:column;
+    }
+
+    #giftMessage{
+        font-size:18px;
+        padding:0 15px;
+    }
+
+    .final-btn{
+        font-size:16px;
+        padding:12px 25px;
+    }
+
+}
+</style>
+</head>
+<body>
+    <div class="hearts"></div>
+    <div id="fireworks"></div>
+
+<div class="letter">
+<h1>💖 Welcome To My Next Surprise 💖</h1>
+<p id="typing"></p>
+</div>
+<div class="gift-container">
+
+    <div class="gift-box" id="giftBox">
+        🎁
+    </div>
+
+    <button class="gift-btn" id="giftBtn">
+        Click Here
+    </button>
+
+</div>
+
+<p id="giftMessage" style="display:none;">
+    💖 Surprise! You are the best friend anyone could ever ask for. 🌸❤️
+</p>
+<a href="page3.html" class="final-btn" id="finalBtn">
+   ❤️ अभी और है जी ❤️
+</a>
+<script>
+const text = `Dear Best Friend ❤️
+
+Thank you for always being a part of my life.
+Your friendship is one of the most beautiful gifts I have ever received.
+
+No matter where life takes us,
+our friendship will always stay in my heart forever. 🌸`;
+
+let i = 0;
+
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 50);
+    }
+}
+
+typeWriter();
+const giftBox = document.getElementById("giftBox");
+const giftMessage = document.getElementById("giftMessage");
+const finalBtn = document.getElementById("finalBtn");
+const giftBtn = document.getElementById("giftBtn");
+
+function openGift(){
+
+    giftBox.style.display = "none";
+    giftBtn.style.display = "none";
+
+    giftMessage.style.display = "block";
+
+    finalBtn.classList.add("show");
+
+    createFireworks();
+
+}
+
+giftBox.addEventListener("click", openGift);
+giftBtn.addEventListener("click", openGift);
+function createFireworks(){
+
+    const fireworks = document.getElementById("fireworks");
+
+    for(let i=0; i<25; i++){
+
+        let spark = document.createElement("div");
+
+        spark.classList.add("firework");
+
+        spark.innerHTML = ["🎆","✨","💖","🌸","🎇"][Math.floor(Math.random()*5)];
+
+        spark.style.left = Math.random()*100 + "vw";
+        spark.style.top = Math.random()*100 + "vh";
+
+        fireworks.appendChild(spark);
+
+        setTimeout(()=>{
+            spark.remove();
+        },1500);
+
+    }
+
+}
+</script>
+</body>
+</html>

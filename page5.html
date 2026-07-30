@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Video Memory ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb);
+
+}
+
+
+.video-box{
+
+    width:90%;
+    max-width:600px;
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(15px);
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(255,64,129,0.4);
+
+    animation:show 1s ease;
+
+}
+
+
+h1{
+
+    color:white;
+    font-size:40px;
+    margin-bottom:25px;
+
+}
+
+
+video{
+
+    width:100%;
+    border-radius:20px;
+
+}
+
+
+@keyframes show{
+
+from{
+
+    opacity:0;
+    transform:translateY(50px) scale(0.8);
+
+}
+
+to{
+
+    opacity:1;
+    transform:translateY(0) scale(1);
+
+}
+
+}
+
+.countdown-box{
+
+    width:90%;
+    max-width:500px;
+    margin:0 auto 25px;
+    padding:30px;
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(15px);
+    border-radius:25px;
+    text-align:center;
+    border:2px solid rgba(255,255,255,0.3);
+    box-shadow:0 0 30px rgba(255,64,129,0.4);
+
+}
+
+.countdown-box h2{
+
+    font-size:34px;
+    font-weight:700;
+    color:#ffffff;
+    margin-bottom:20px;
+    letter-spacing:1px;
+    text-shadow:
+        0 0 10px #ff4081,
+        0 0 20px #ff80ab,
+        0 0 35px #ff4081;
+    animation:headingGlow 2s infinite alternate;
+
+}
+
+.countdown-box h1{
+
+    color:#ff4081;
+    font-size:80px;
+    margin:15px 0;
+    text-shadow:0 0 20px #ff80ab;
+
+}
+
+.countdown-box p{
+
+    color:white;
+    font-size:20px;
+
+}
+.next-btn{
+
+    display:inline-block;
+    margin-top:25px;
+    padding:12px 25px;
+    background:#ff4081;
+    color:white;
+    text-decoration:none;
+    border-radius:30px;
+    font-weight:bold;
+
+}
+
+
+@media(max-width:600px){
+
+    body{
+        padding:20px 10px;
+    }
+
+    .video-box{
+        width:95%;
+        padding:20px;
+    }
+
+    h1{
+        font-size:28px;
+        margin-bottom:20px;
+    }
+
+    video{
+        width:100%;
+        height:auto;
+        border-radius:15px;
+    }
+
+    .next-btn{
+        display:block;
+        width:100%;
+        margin-top:20px;
+        padding:14px;
+        font-size:16px;
+        text-align:center;
+        border-radius:25px;
+    }
+
+}
+.krishna-msg{
+    color:#ff4081;
+    font-size:18px;
+    font-weight:600;
+    line-height:1.6;
+    text-shadow:
+    0 0 10px #ff80ab,
+    0 0 20px #ff4081;
+}
+.krishna-img{
+    width:80px;
+    height:80px;
+    object-fit:cover;
+    border-radius:15px;
+    box-shadow:0 0 15px #ff80ab;
+}
+.krishna-box{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.krishna-img{
+    width:80px;
+    height:80px;
+    object-fit:cover;
+    border-radius:15px;
+    box-shadow:0 0 15px #ff80ab;
+    animation:krishnaShow 1.5s ease;
+}
+
+
+@keyframes krishnaShow{
+
+from{
+    opacity:0;
+    transform:translateX(100px) scale(0.3);
+}
+
+to{
+    opacity:1;
+    transform:translateX(0) scale(1);
+}
+
+}
+.countdown{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+    margin:25px 0;
+}
+
+.time-box{
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(12px);
+    padding:18px;
+    border-radius:20px;
+    box-shadow:0 0 15px rgba(255,64,129,0.3);
+}
+
+.time-box h1{
+    font-size:42px;
+    color:#ff4081;
+    margin:0;
+}
+
+.time-box span{
+    display:block;
+    margin-top:8px;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+}
+
+
+@media(max-width:600px){
+
+.krishna-box{
+    flex-direction:column;
+}
+.countdown{
+    grid-template-columns:1fr;
+}
+
+.time-box h1{
+    font-size:32px;
+}
+
+}
+@keyframes headingGlow{
+
+from{
+    transform:scale(1);
+    text-shadow:
+        0 0 10px #ff4081,
+        0 0 20px #ff80ab;
+}
+
+to{
+    transform:scale(1.05);
+    text-shadow:
+        0 0 20px #ff4081,
+        0 0 40px #ff80ab,
+        0 0 60px #ff4081;
+}
+
+}
+.countdown-text{
+    color:white;
+    font-size:16px;
+    letter-spacing:2px;
+    font-weight:bold;
+    margin-bottom:10px;
+    text-shadow:0 0 10px #ff80ab;
+    animation:floatText 2s ease-in-out infinite;
+}
+
+@keyframes floatText{
+
+0%{
+    transform:translateY(0);
+}
+
+50%{
+    transform:translateY(-5px);
+}
+
+100%{
+    transform:translateY(0);
+}
+
+}
+.time-box{
+    animation: pulseBox 2s infinite;
+}
+
+@keyframes pulseBox{
+    0%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.05);
+    }
+    100%{
+        transform:scale(1);
+    }
+}
+</style>
+
+</head>
+
+
+<body>
+    <audio id="bgMusic" autoplay loop>
+    <source src="music/krishna.mp3" type="audio/mp3">
+</audio>
+
+<div class="countdown-box">
+<p class="countdown-text">
+🎈 Every Second Brings You Closer to Your Special Day 🎈
+</p>
+    <h2>🎂 Birthday Countdown ❤️</h2>
+
+  <div class="countdown">
+
+    <div class="time-box">
+        <h1 id="days">0</h1>
+        <span>📅 Days</span>
+    </div>
+
+    <div class="time-box">
+        <h1 id="hours">0</h1>
+        <span>⏰ Hours</span>
+    </div>
+
+    <div class="time-box">
+        <h1 id="minutes">0</h1>
+        <span>⏱ Minutes</span>
+    </div>
+
+    <div class="time-box">
+        <h1 id="seconds">0</h1>
+        <span>⌛ Seconds</span>
+    </div>
+
+</div>
+
+    <div class="krishna-box">
+
+<img src="images/krishna.jpg" class="krishna-img">
+
+<p class="krishna-msg">
+🦚 Radhe Radhe 🙏
+<br><br>
+Jinke dil me Shri Krishna ka naam basta hai,
+unki zindagi hamesha khushiyon se bhari rahe.
+<br><br>
+Krishna ji aapko apni kripa se hamesha
+khush rakhein.
+<br><br>
+Jai Shri Krishna 🦚✨
+</p>
+
+</div>
+<a href="page6.html" class="next-btn">
+💌 Open Secret Message
+</a>
+
+<script>
+
+const birthday = new Date("September 9, 2026 00:00:00");
+
+function updateCountdown(){
+
+    const now = new Date();
+
+    const diff = birthday - now;
+
+    if(diff <= 0){
+
+        document.getElementById("days").innerHTML = "0";
+        document.getElementById("hours").innerHTML = "0";
+        document.getElementById("minutes").innerHTML = "0";
+        document.getElementById("seconds").innerHTML = "0";
+
+        return;
+    }
+
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    const minutes = Math.floor((diff % (1000*60*60)) / (1000*60));
+    const seconds = Math.floor((diff % (1000*60)) / 1000);
+
+    document.getElementById("days").innerHTML = days;
+    document.getElementById("hours").innerHTML = hours;
+    document.getElementById("minutes").innerHTML = minutes;
+    document.getElementById("seconds").innerHTML = seconds;
+
+}
+
+updateCountdown();
+
+setInterval(updateCountdown,1000);
+
+</script>
+</body>
+
+</html>

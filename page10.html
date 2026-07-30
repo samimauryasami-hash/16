@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Thank You ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+   overflow:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb);
+    position:relative;
+
+}
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.35);
+
+    backdrop-filter:blur(10px);
+
+    z-index:1;
+
+}
+.slideshow{
+
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    position:relative;
+    z-index:2;
+
+}
+
+.slide{
+
+    position:absolute;
+
+    width:320px;
+    height:420px;
+    max-width:90vw;
+
+    object-fit:cover;
+    object-position:center;
+
+    border-radius:25px;
+
+    box-shadow:0 15px 40px rgba(0,0,0,.35);
+    filter:brightness(1.08);
+
+    opacity:0;
+
+    transform:scale(.8);
+
+    transition:all 1s ease;
+
+}
+
+.slide.active{
+
+    opacity:1;
+
+    transform:scale(1);
+
+    animation:photoShow 2.5s ease;
+
+    box-shadow:
+        0 0 35px rgba(255,255,255,.9),
+        0 0 70px rgba(255,105,180,.8),
+        0 0 120px rgba(255,64,129,.7);
+
+}
+@keyframes photoShow{
+
+    0%{
+        opacity:0;
+        transform:scale(.6);
+    }
+
+    30%{
+        opacity:1;
+        transform:scale(1.08);
+    }
+
+    100%{
+        opacity:1;
+        transform:scale(1);
+    }
+
+}
+@media(max-width:600px){
+
+    .slide{
+
+       width:250px;
+height:330px;
+max-width:85vw;
+
+    }
+
+}
+.flash{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:white;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    z-index:999;
+
+}
+
+.flash.active{
+
+    animation:cameraFlash .35s ease;
+
+}
+
+@keyframes cameraFlash{
+    
+
+    0%{
+        opacity:0;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:0;
+    }
+
+}
+.blink{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:black;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    z-index:998;
+
+}
+
+.blink.active{
+
+    animation:eyeBlink .25s ease;
+
+}
+
+@keyframes eyeBlink{
+
+    0%{
+        opacity:0;
+    }
+
+    50%{
+        opacity:.85;
+    }
+
+    100%{
+        opacity:0;
+    }
+
+}
+#waitText{
+
+    position:fixed;
+
+    bottom:8px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    color:white;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    letter-spacing:1px;
+
+    text-shadow:
+        0 0 10px #fff,
+        0 0 20px #ff69b4;
+
+    animation:waitGlow 1.2s infinite alternate;
+
+    z-index:1000;
+
+}
+
+@keyframes waitGlow{
+
+    from{
+
+        opacity:.4;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+@media(max-width:600px){
+
+    #waitText{
+
+        font-size:16px;
+
+        bottom:20px;
+
+    }
+
+}
+
+
+
+</style>
+
+</head>
+
+<body>
+    <div class="flash"></div>
+    <div class="blink"></div>
+<div class="slideshow">
+
+    <img src="images/eye1.jpg" class="slide active">
+
+    <img src="images/eye2.jpg" class="slide">
+
+    <img src="images/eye3.jpg" class="slide">
+
+    <img src="images/eye4.jpg" class="slide">
+
+    <img src="images/eye5.jpg" class="slide">
+
+</div>
+<div id="waitText">
+
+💖 थोड़ा सा Wait कीजिए...
+
+</div>
+<script>
+
+const slides = document.querySelectorAll(".slide");
+
+let current = 0;
+
+const flash = document.querySelector(".flash");
+const blink = document.querySelector(".blink");
+
+function showSlide(){
+
+ // Camera Flash
+flash.classList.add("active");
+
+setTimeout(() => {
+    flash.classList.remove("active");
+},250);
+
+// Eye Blink
+setTimeout(() => {
+
+    blink.classList.add("active");
+
+    setTimeout(() => {
+        blink.classList.remove("active");
+    },250);
+
+},350);
+
+    slides[current].classList.remove("active");
+
+    current++;
+
+    if(current >= slides.length){
+
+        window.location.href = "page11.html";
+
+        return;
+
+    }
+
+    slides[current].classList.add("active");
+
+}
+
+setInterval(showSlide,3000);
+
+</script>
+<audio id="bgMusic" autoplay loop>
+    <source src="music/eyes.mp3" type="audio/mp3">
+</audio>
+<script>
+
+window.addEventListener("load", function(){
+
+    const music = document.getElementById("bgMusic");
+
+    music.play().catch(() => {
+
+        console.log("Autoplay Blocked");
+
+    });
+
+});
+
+</script>
+</body>
+</html>

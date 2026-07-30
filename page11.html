@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Final Surprise ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Poppins,sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    overflow:hidden;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(to bottom,#020111,#0b1d3a,#16213e);
+
+}
+
+.sky{
+
+    width:100%;
+
+    height:100vh;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.moon{
+
+    position:absolute;
+
+    top:40px;
+
+    right:60px;
+
+    font-size:70px;
+
+    filter:drop-shadow(0 0 20px #fff);
+
+    animation:moonFloat 4s ease-in-out infinite;
+
+}
+
+.message{
+
+    position:absolute;
+
+    top:50%;
+
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    width:90%;
+
+    max-width:700px;
+
+    text-align:center;
+
+}
+
+.message h1{
+
+    color:white;
+
+    font-size:55px;
+
+    text-shadow:
+        0 0 20px #fff,
+        0 0 40px #6ec6ff;
+
+}
+
+.message p{
+
+    margin-top:30px;
+
+    color:#f5f5f5;
+
+    font-size:22px;
+
+    line-height:1.8;
+
+}
+.end-line{
+
+    margin-top:35px;
+
+    color:white;
+
+    font-size:30px;
+
+    font-weight:bold;
+
+    text-shadow:
+    0 0 10px white,
+    0 0 30px #ff69b4,
+    0 0 50px #ff1493;
+
+    animation:endGlow 2s infinite alternate;
+
+}
+
+
+@keyframes endGlow{
+
+    from{
+
+        opacity:.5;
+
+        transform:scale(1);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1.08);
+
+    }
+
+}
+
+
+@media(max-width:600px){
+
+    .end-line{
+
+        font-size:22px;
+
+        margin-top:25px;
+
+        width:100%;
+
+        padding-bottom:20px;
+
+    }
+
+}
+
+@keyframes moonFloat{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-10px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+
+}
+.stars{
+
+    position:absolute;
+
+    width:100%;
+
+    height:100%;
+
+    top:0;
+
+    left:0;
+
+    background-image:
+    radial-gradient(circle,white 2px,transparent 3px),
+    radial-gradient(circle,#fff 1px,transparent 2px),
+    radial-gradient(circle,#fff 2px,transparent 3px);
+
+    background-size:
+    120px 120px,
+    80px 80px,
+    200px 200px;
+
+    background-position:
+    20px 30px,
+    40px 80px,
+    100px 150px;
+
+    animation:starsMove 8s linear infinite;
+
+}
+
+
+@keyframes starsMove{
+
+    0%{
+
+        opacity:.4;
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        opacity:.4;
+
+        transform:translateY(-30px);
+
+    }
+
+}
+.shooting-star{
+
+    position:absolute;
+
+    top:20%;
+
+    left:-150px;
+
+    width:130px;
+
+    height:3px;
+
+    background:white;
+
+    border-radius:50%;
+
+    box-shadow:
+    0 0 10px white,
+    0 0 20px #6ec6ff;
+
+    transform:rotate(-35deg);
+
+    animation:shootStar 5s linear infinite;
+
+}
+
+
+@keyframes shootStar{
+
+    0%{
+
+        left:-150px;
+
+        opacity:0;
+
+    }
+
+    10%{
+
+        opacity:1;
+
+    }
+
+    40%{
+
+        left:110%;
+
+        opacity:0;
+
+    }
+
+    100%{
+
+        left:110%;
+
+        opacity:0;
+
+    }
+
+}
+
+@media(max-width:600px){
+
+    body{
+
+        overflow-y:auto;
+
+    }
+
+
+    .sky{
+
+        min-height:100vh;
+
+        height:auto;
+
+    }
+
+
+    .moon{
+
+        font-size:45px;
+
+        top:20px;
+
+        right:20px;
+
+    }
+
+
+    .message{
+
+        position:relative;
+
+        top:auto;
+
+        left:auto;
+
+        transform:none;
+
+        width:90%;
+
+        margin:0 auto;
+
+        padding-top:120px;
+
+        padding-bottom:40px;
+
+    }
+
+
+    .message h1{
+
+        font-size:34px;
+
+    }
+
+
+    .message p{
+
+        font-size:16px;
+
+        line-height:1.7;
+
+        margin-top:25px;
+
+    }
+
+
+  
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sky">
+
+    <div class="moon">🌙</div>
+
+    <div class="stars"></div>
+    <div class="shooting-star"></div>
+
+    <div class="message">
+
+        <h1>✨ Thank You ✨</h1>
+
+        <p id="typing"></p>
+        <div class="end-line">
+
+    ❤️ Friendship Forever ❤️
+
+</div>
+
+    </div>
+
+</div>
+<script>
+
+const message = `Some people come into our life and make it more beautiful... ❤️
+
+Tum unhi special logo me se ek ho. 😊
+
+Thank you for every smile, every laugh,
+aur har chhote se moment ke liye jo hamesha yaad rahega. 🌸
+
+Chahe time badal jaye,
+chahe distance aa jaye,
+meri taraf se tumhari smile hamesha special rahegi. 💖
+
+Hamesha khush rehna,
+hamesha smile karte rehna. ✨
+
+Because a true friendship is not about being together every day...
+it's about knowing that someone will always care. ❤️
+
+Thank you for being a beautiful part of my life. 🌙
+
+Friendship Forever... ❤️`;
+
+let i = 0;
+
+function typeWriter(){
+
+    if(i < message.length){
+
+        document.getElementById("typing").innerHTML += message.charAt(i);
+
+        i++;
+
+        setTimeout(typeWriter,50);
+
+    }
+
+}
+
+setTimeout(typeWriter,1500);
+
+</script>
+<audio id="bgMusic" autoplay loop>
+
+    <source src="music/star.mp3" type="audio/mp3">
+
+</audio>
+<script>
+
+const music = document.getElementById("bgMusic");
+
+music.addEventListener("timeupdate", function(){
+
+    if(music.currentTime >= 32){
+
+        window.location.href = "page12.html";
+
+    }
+
+});
+
+</script>
+
+<script>
+
+window.addEventListener("load", function(){
+
+    const music = document.getElementById("bgMusic");
+
+    music.play().catch(()=>{
+
+        console.log("Autoplay Blocked");
+
+    });
+
+});
+
+</script>
+</body>
+</html>
